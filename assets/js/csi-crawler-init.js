@@ -24,15 +24,15 @@
     document.querySelectorAll([
       "header", "nav", "footer", "button", "a", "input", "textarea", "select",
       "form", "[role='dialog']", "[data-crawler-ignore]",
-      ".hero-visual", ".hero-art", ".hero-actions", ".contact-orbit",
-      ".contact-form-panel", ".csi-lightbox", ".gallery-lightbox"
+      ".contact-orbit", ".contact-form-panel",
+      ".csi-lightbox", ".gallery-lightbox"
     ].join(",")).forEach((el) => el.setAttribute("data-crawler-ignore", ""));
 
     const isSmall = window.matchMedia("(max-width: 680px)").matches;
     const crawler = new window.WebCrawler({
       mode: "autonomous",
       accent: "cyan",
-      speed: isSmall ? 1.04 : 1.44,
+      speed: isSmall ? 1.35 : 1.7,
       scan: isSmall ? 0.48 : 0.72,
       trail: isSmall ? 24 : 42,
       inset: { top: 104, bottom: 64 },
@@ -87,6 +87,19 @@
     };
     window.addEventListener("pagehide", savePosition);
     window.addEventListener("beforeunload", savePosition);
+
+    // Guide the same WebCrawler spider towards the pointer on every page.
+    // The crawler remains the original animated spider; no replacement cursor is created.
+    let pointerFrame = 0;
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      if (pointerFrame) cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => {
+        crawler.gx = clamp(event.clientX + window.scrollX, 36, document.documentElement.clientWidth - 36);
+        crawler.gy = Math.max(72, event.clientY + window.scrollY);
+        pointerFrame = 0;
+      });
+    }, { passive: true });
 
     crawler.start();
   };
