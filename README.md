@@ -1,46 +1,44 @@
-# CSI VIT Chennai — Official Student Chapter Website
+# CSI VIT Chennai — Official Website
 
-A responsive, multi-page website for the Computer Society of India (CSI), VIT Chennai Student Chapter. The project is built with plain HTML, CSS and JavaScript and is structured for static hosting (including GitHub Pages).
+The official website of the **Computer Society of India (CSI), VIT Chennai Student Chapter**. This project is designed to provide students with information about the chapter, its team, technical initiatives, events, projects, gallery, and contact details through a responsive and interactive web experience.
+
+The website combines a clean visual identity with lightweight animations, interactive elements, and a custom WebCrawler Spider experience.
 
 ---
 
-## 1. Pages
+## 1. Project Overview
 
-The site contains seven separate HTML pages:
+The CSI VIT Chennai website serves as the chapter's digital presence, showcasing:
 
-| File | Purpose |
+- CSI VIT Chennai and its activities.
+- Student coordinators and core team members.
+- Technical projects and initiatives.
+- Events, workshops, and announcements.
+- Event gallery and highlights.
+- Contact information and communication channels.
+
+The website is built using standard web technologies, keeping it lightweight, accessible, and easy to maintain.
+
+## 2. Technology Stack
+
+| Category | Technologies |
 |---|---|
-| `index.html` | Home page and chapter introduction |
-| `about.html` | About CSI VIT Chennai |
-| `team.html` | Team roster and member portraits |
-| `events.html` | Events information |
-| `projects.html` | Featured project and upcoming-work teaser |
-| `gallery.html` | CSI ORIGIN 2026 photo gallery |
-| `contact.html` | Official contact channels and contact form |
+| Structure | HTML5 |
+| Styling | CSS3 |
+| Functionality | JavaScript (Vanilla JS) |
+| Animations | CSS Animations, JavaScript |
+| Audio | Web Audio API |
+| Icons | SVG / Icon Assets |
+| Version Control | Git and GitHub |
+| Hosting | GitHub Pages |
 
-`404.html` provides a custom not-found page for static hosting.
+No heavy frontend framework is required. The website uses a modular structure with shared styles and scripts for consistent behaviour across pages.
 
-The pages share the same navigation, visual language, footer and enhancement scripts while remaining separate HTML documents.
-
----
-
-## 2. Technology
-
-- HTML5 for page structure
-- CSS3 for layout, responsive styling, visual effects and animation
-- Vanilla JavaScript for page interactions and enhancements
-- Google Fonts: Inter, Space Grotesk and JetBrains Mono
-- WebCrawler Spider animation, loaded from jsDelivr
-- FormSubmit AJAX endpoint for contact-form delivery
-
-There is no build step, package manager or framework required for the website itself.
-
----
-
-## 3. Project structure
+## 3. Project Structure
 
 ```text
-csi-vit-chennai-home-expanded/
+csi-website/
+│
 ├── index.html
 ├── about.html
 ├── team.html
@@ -49,220 +47,249 @@ csi-vit-chennai-home-expanded/
 ├── gallery.html
 ├── contact.html
 ├── 404.html
-├── README.md
-└── assets/
-    ├── css/
-    │   ├── index.css
-    │   ├── home.css
-    │   ├── header.css
-    │   ├── content-pages.css
-    │   ├── motion.css
-    │   ├── enhance.css
-    │   └── liquid.css
-    ├── js/
-    │   ├── home.js
-    │   ├── about.js
-    │   ├── content-pages.js
-    │   ├── motion.js
-    │   ├── enhance.js
-    │   ├── liquid.js
-    │   ├── contact-form.js
-    │   └── csi-crawler-init.js
-    └── img/
-        ├── csi-logo.webp
-        ├── team/
-        └── origin-2026/
+│
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── interactions.css
+│   │   └── ...
+│   │
+│   ├── js/
+│   │   ├── script.js
+│   │   ├── interactions.js
+│   │   ├── csi-crawler-init.js
+│   │   └── ...
+│   │
+│   ├── images/
+│   ├── icons/
+│   └── ...
+│
+└── README.md
 ```
 
-Keep the `assets` directory and its relative paths intact when moving or deploying the site.
+*Note: The structure above represents the main project files. Additional assets and page-specific files may be present in the repository.*
 
----
+## 4. Website Pages
 
-## 4. Run locally
+| Page | Description |
+|---|---|
+| Home | Introduction to CSI VIT Chennai, highlights, and interactive elements. |
+| About | Information about the chapter, its objectives, and activities. |
+| Team | Profiles of student coordinators and chapter members. |
+| Events | Events, workshops, and technical activities. |
+| Projects | Technical projects and initiatives undertaken by the chapter. |
+| Gallery | Photographs and highlights from chapter activities. |
+| Contact | Contact information and communication options. |
+| 404 | Custom page for unavailable or incorrect URLs. |
 
-Because the pages load shared scripts and assets, use a local HTTP server rather than opening individual HTML files with `file://`.
+## 5. WebCrawler Spider
 
-### Option A — Python
+The website features a custom animated WebCrawler Spider that adds an interactive visual element to the browsing experience.
 
-Open a terminal in the project folder and run:
+### Features
 
-```bash
-python -m http.server 8000
-```
+- Animated spider/crawler integrated into the website.
+- Pointer-following behaviour for interactive movement.
+- Shared initialization across supported pages.
+- Responsive movement speeds for desktop and mobile devices.
+- Position persistence between page navigation within the browsing session.
+- Reduced-motion support for accessibility.
 
-Then visit:
+The crawler is initialized through:
 
 ```text
-http://localhost:8000
+assets/js/csi-crawler-init.js
 ```
 
-### Option B — Visual Studio Code
+The original crawler implementation is retained, while the initialization layer manages its behaviour across the website.
+
+## 6. Shared Interaction Layer
+
+The website uses shared CSS and JavaScript files to maintain consistent interactive behaviour across pages.
+
+### `assets/css/interactions.css`
+
+Responsible for:
+
+- Shared interaction styles.
+- Responsive layout enhancements.
+- Hover and transition effects.
+- Sound-toggle styling.
+- Reduced-motion accessibility rules.
+
+### `assets/js/interactions.js`
+
+Responsible for:
+
+- Shared interaction behaviour.
+- Optional sound effects.
+- Sound preference management.
+- Interactive feedback on selected elements.
+
+### Sound Effects
+
+- Sound effects are optional.
+- Audio is disabled by default.
+- Users can enable or disable sounds using the sound toggle.
+- User preferences are retained using browser local storage.
+- Audio feedback is generated using the Web Audio API.
+
+No sound is played automatically on page load.
+
+## 7. Responsive Design
+
+The website is designed to work across:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Responsive improvements include:
+
+- Flexible layouts and grids.
+- Mobile-friendly navigation and spacing.
+- Responsive team and content sections.
+- Adjusted animation behaviour for smaller screens.
+- Improved readability and touch interaction.
+
+The website also respects the user's reduced-motion preference wherever supported.
+
+## 8. Running the Website Locally
+
+Since this is a static website, no backend installation is required.
+
+### Option 1 — Open Directly
+
+1. Clone the repository.
+2. Navigate to the project folder.
+3. Open `index.html` in a browser.
+
+### Option 2 — VS Code Live Server
 
 1. Open the project folder in Visual Studio Code.
-2. Install the **Live Server** extension if it is not already installed.
+2. Install the Live Server extension.
 3. Right-click `index.html`.
 4. Select **Open with Live Server**.
 
----
+The website will open in your default browser.
 
-## 5. Deploy to GitHub Pages
+## 9. Deployment — GitHub Pages
 
-1. Create or open the GitHub repository for the website.
-2. Upload the contents of `csi-vit-chennai-home-expanded/` to the repository root (so `index.html` is at the root).
-3. Open **Settings → Pages** in the repository.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the deployment branch (commonly `main`) and folder (`/ root`).
-6. Save and wait for GitHub Pages to publish the site.
+The website can be hosted using GitHub Pages.
 
-Use the published URL to test all navigation links, images, the crawler and the contact form.
+### Branch-Based Deployment
 
----
+1. Open the repository on GitHub.
+2. Navigate to **Settings → Pages**.
+3. Under Build and deployment, select **Deploy from a branch**.
+4. Select the `main` branch.
+5. Select the `/ (root)` folder.
+6. Save the configuration.
 
-## 6. Current page content
+### GitHub Actions Deployment
 
-### Home
-The Home page uses the approved CSI hero composition and shared navigation. It includes the site enhancement layer and the chapter branding.
+If the repository uses GitHub Actions:
 
-### About
-The About page introduces the CSI VIT Chennai Student Chapter.
+1. Open the repository's **Actions** tab.
+2. Check the Pages deployment workflow.
+3. Ensure the workflow completes successfully.
+4. Open **Settings → Pages** to verify the published website URL.
 
-### Team
-The Team page lists the supplied roles and member portraits:
+After successful deployment, changes pushed to the configured source branch or workflow trigger will update the website.
 
-- **Co-Secretary:** Jairam
-- **Co-Treasurer:** Abhinesh
-- **Social Media Lead:** Niranjana
-- **Design Leads:** Harigugan, Rohit Kumar and Nithyashree
-- **Management Leads:** Rahul, Suyash and Sudeep
-- **Technical Leads:** Syed, Yeshwanth and Adityaraj Gupta
+## 10. Development Workflow
 
-**Portrait note:** A portrait for Yeshwanth was not included in the supplied image set. The page therefore shows a clearly marked temporary initials placeholder for him. Replace it when his approved portrait is available.
+Contributors should follow the repository's agreed Git workflow.
 
-### Events
-The Events page contains the chapter's event information.
+```bash
+# Clone the repository
+git clone https://github.com/CSI-VITC/csi-website.git
 
-### Projects
-The Projects page features **ARC-01 — The Lantern Archive**, described as a deliberately unfinished learning-resource website and a candidate release for the CSI VIT Chennai Technical Recruitment Project Challenge.
+# Navigate into the project
+cd csi-website
 
-The project details supplied for the page:
-- **Focus:** Audit, repair and contribute
-- **Stack:** React, TypeScript and Vite
-- **Focus areas:** Debugging, accessibility, testing and code quality
-- **Data/services:** Local content only; no account, database or external API
-- **Repository:** https://github.com/CSI-VITC/arc-01
-- **CI workflow:** https://github.com/CSI-VITC/arc-01/actions/workflows/ci.yml
+# Switch to the development branch, if available
+git switch develop
 
-A second card reads **“More projects cooking.”** to indicate that more work will be added later.
-
-### Gallery
-The Gallery page contains a single curated gallery of 12 supplied CSI ORIGIN 2026 photographs. The images open in a larger lightbox view. Two images with prominent GPS-camera overlays were excluded from the displayed selection.
-
-### Contact
-Official contact details:
-- **Email:** csi.vitc@gmail.com
-- **LinkedIn:** https://www.linkedin.com/company/csi-student-chapter-vitc/posts/?feedView=all
-- **Instagram:** https://www.instagram.com/csi.vitc/
-
-The Contact page includes a FormSubmit-powered form. See the setup notes below before relying on it for live enquiries.
-
----
-
-## 7. Contact form setup and testing
-
-The form submits using FormSubmit's AJAX endpoint:
-
-```text
-https://formsubmit.co/ajax/csi.vitc@gmail.com
+# Create a feature branch
+git switch -c feature/your-feature-name
 ```
 
-### First-time activation
+After making changes:
 
-1. Deploy the website or run it from a local HTTP server.
-2. Submit a genuine test message using the Contact page.
-3. Check the inbox for `csi.vitc@gmail.com` (and its spam folder) for FormSubmit's activation email.
-4. Open the activation email and confirm the recipient address.
-5. Submit another test message and verify that it arrives.
+```bash
+git add .
+git commit -m "Describe your changes"
+git push origin feature/your-feature-name
+```
 
-The recipient activation is required before FormSubmit can deliver messages to this address. The form requires an internet connection and will not send when the HTML file is opened directly with `file://`.
+Create a Pull Request to merge the changes into the appropriate branch.
 
-The form includes browser-side required-field and email validation, a hidden honeypot field and FormSubmit's default CAPTCHA/spam protection. The JavaScript displays sending, success and failure states. A success response from the service should still be followed by an inbox check during launch testing.
+### Commit Message Examples
 
-**Important:** The website code is integrated with FormSubmit, but delivery should be considered unverified until the recipient completes activation and a live test email is received.
+```text
+feat: add responsive team section
+fix: improve mobile navigation
+style: refine homepage animations
+docs: update README
+perf: optimize crawler animation
+```
 
----
+## 11. Before Deployment
 
-## 8. WebCrawler Spider
+Check the following before merging or publishing changes:
 
-The site integrates the WebCrawler Spider project:
+- [ ] All website pages load correctly.
+- [ ] Navigation links work across pages.
+- [ ] Images and other assets load correctly.
+- [ ] Website layout is responsive on mobile.
+- [ ] Animations run smoothly.
+- [ ] WebCrawler Spider works as expected.
+- [ ] Sound effects remain disabled by default.
+- [ ] Sound toggle works correctly.
+- [ ] Reduced-motion preferences are respected.
+- [ ] Contact links and forms work correctly.
+- [ ] No broken links or console errors remain.
+- [ ] GitHub Pages deployment completes successfully.
 
-- **Source repository:** https://github.com/Adityaraj-Gupta-JI/webcrawler-spider
-- **CDN bundle:** https://cdn.jsdelivr.net/gh/Adityaraj-Gupta-JI/webcrawler-spider@main/webcrawler/webcrawler.bundle.js
-- **CSI configuration:** `assets/js/csi-crawler-init.js`
+## 12. Maintenance and Future Improvements
 
-The integration is configured for autonomous movement with a restrained cyan accent, reduced scan intensity and reduced-motion support. It is instructed to avoid navigation, form controls, buttons, branding and lightbox areas.
+Potential areas for future development include:
 
-The spider's position and heading are stored in `sessionStorage` so it can resume its position when navigating between the separate HTML pages in the same browser tab, rather than replaying its corner entrance on every page. A new tab has its own session.
+- Further performance optimization.
+- Improved accessibility and keyboard navigation.
+- Enhanced team profile interactions and social links.
+- Additional event and project updates.
+- Improved gallery organization.
+- Further mobile usability refinements.
+- Search engine optimization.
+- Content management improvements.
 
-The original bundle is loaded from jsDelivr, so an internet connection is required for the crawler animation. If the CDN is unavailable, the rest of the website should remain usable.
+Features should be tested across desktop and mobile devices before being merged into the main branch.
 
-The integration is included with the project owner's confirmation that permission to use the crawler code was granted by its author. Retain appropriate attribution if redistributing the integration.
+## 13. Contribution
 
----
+Contributions from CSI VIT Chennai members are welcome.
 
-## 9. Shared enhancements and accessibility
+Before submitting changes:
 
-The shared enhancement scripts provide features such as:
-- Keyboard-friendly navigation and visible focus styles
-- Skip-to-content links
-- Quick navigation shortcuts
-- Subtle pointer and hover effects
-- Internal-page link prefetching
-- Scroll and entrance motion effects
-- Reduced-motion handling
-
-Some animation and external-font features require an internet connection. Core page content and local images are stored in this project.
-
----
-
-## 10. Before launch checklist
-
-- [ ] Upload the complete folder with the `assets/` directory intact.
-- [ ] Confirm all seven navigation links work on the deployed domain.
-- [ ] Check the site on desktop and mobile screen sizes.
-- [ ] Confirm the CSI logo, team portraits and gallery images load.
-- [ ] Add Yeshwanth's approved portrait when available.
-- [ ] Complete FormSubmit recipient activation.
-- [ ] Send a live test enquiry and verify receipt at `csi.vitc@gmail.com`.
-- [ ] Confirm the WebCrawler CDN loads on the deployed domain.
-- [ ] Check the custom `404.html` page.
-- [ ] Review the deployed pages for any final content or spelling updates.
-
----
-
-## 11. Maintenance
-
-- Keep page-specific content in its corresponding HTML file.
-- Keep shared styles in `assets/css/` and shared interactions in `assets/js/`.
-- Store new approved team portraits in `assets/img/team/`.
-- Store new event photographs in the relevant folder under `assets/img/`.
-- Use relative paths for local assets so the site works from a GitHub Pages project subpath.
-- Test the deployed site after changing navigation, form settings or external script URLs.
+1. Follow the agreed project workflow.
+2. Keep code readable and maintainable.
+3. Avoid unnecessary dependencies.
+4. Test changes across supported screen sizes.
+5. Ensure existing functionality is not broken.
+6. Submit a Pull Request for review.
 
 ---
 
-**CSI VIT Chennai Student Chapter**  
-*Learn · Build · Collaborate*
+## CSI VIT Chennai
 
-## 12. Mobile home layout and crawler speed update
+**Computer Society of India — VIT Chennai Student Chapter**
 
-The Home page includes a dedicated small-screen layout (up to 680px wide) that centres the hero copy, action buttons, event preview card, CSI orbit graphic and chapter identity. The orbit and its floating labels are sized and inset to reduce horizontal clipping on phone screens.
+Official Repository:  
+https://github.com/CSI-VITC/csi-website
 
-The WebCrawler Spider speed setting has been doubled from the previous values: 0.52 → 1.04 on small screens and 0.72 → 1.44 on larger screens. Its scan intensity, trail length and persistent cross-page position behaviour are unchanged.
+Website:  
+https://csi-vitc.github.io/csi-website/
 
-## 13. Mobile hero header clearance
-
-Adjusted the Home page's small-screen top padding to account for the fixed 68px navigation header plus additional breathing room. This prevents the first line of the hero headline from sitting underneath the header on phones.
-
-## 14. Mobile header overlap hotfix
-
-The Home page now applies a final, high-specificity mobile-only top-padding override to the hero main container (150px) so the fixed navigation cannot cover the first headline line. The Home page stylesheet URL includes a version query string to prompt browsers to fetch the updated CSS rather than reuse a stale cached copy. This change affects only screens 680px wide and below.
